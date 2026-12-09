@@ -1,0 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+:root {
+  font-family: 'Manrope', Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.display-font,
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+.site-shell {
+  --page-bg: #111210;
+  --panel: #191a17;
+  --muted: #96988f;
+  --line: #343630;
+  --accent: #c6f36a;
+  --main: #e9e9e4;
+
+  --visual-bg: #20221d;
+  --visual-line: #41443a;
+  --node-bg: #272b24;
+  --visual-text: #eeeeee;
+
+  color: var(--main);
+  background: var(--page-bg);
+  min-height: 100vh;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.site-shell[data-theme="light"] {
+  color-scheme: light;
+
+  --page-bg: #f3f6f8;
+  --panel: #ffffff;
+  --muted: #647386;
+  --line: #d9e1e8;
+  --accent: #fa1313;
+  --main: #172638;
+
+  --visual-bg: #e3ebf0;
+  --visual-line: #c8d5df;
+  --node-bg: #f8fafb;
+  --visual-text: #203448;
+}
+
+/* =========================================
+   NOISE OVERLAY
+========================================= */
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.025;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+========================================= */
+
+.topbar {
+  height: 82px;
+}
+
+.nav-panel {
+  position: fixed;
+  inset: 72px 0 0;
+  z-index: 30;
+
+  display: none;
+  height: calc(100dvh - 72px);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: var(--page-bg);
+}
+
+.nav-panel.nav-open {
+  display: flex;
+}
+
+.theme-toggle,
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--main);
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================
+   SECTION LABELS
+========================================= */
+
+/* SectionLabel and SectionHeading are styled
+   directly through Tailwind classes. */
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.project-row {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.project-row:hover {
+  border-color: var(--accent);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  padding: 7px 10px;
+
+  color: var(--main);
+  font: 9px 'DM Mono', monospace;
+
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================
+   PROJECT VISUALS
+========================================= */
+
+.visual-bg {
+  position: relative;
+  overflow: hidden;
+  background: var(--visual-bg);
+}
+
+.visual-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(135deg,
+      transparent 45%,
+      color-mix(in srgb, var(--accent) 5%, transparent));
+}
+
+.visual-muted {
+  color: var(--muted);
+}
+
+/* Architecture diagram */
+
+.arch-node {
+  min-width: 66px;
+  padding: 10px 7px;
+
+  border: 1px solid #55594d;
+  border-radius: 9px;
+
+  background: var(--node-bg);
+  color: var(--visual-text);
+
+  text-align: center;
+  font: 600 9px/1.7 'DM Mono', monospace;
+}
+
+.arch-node small {
+  display: block;
+  color: var(--muted);
+  font: 8px 'DM Mono', monospace;
+}
+
+.arch-node-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.arch-node-accent b {
+  font: 700 12px 'Space Grotesk', sans-serif;
+}
+
+/* =========================================
+   ABOUT / PROFILE
+========================================= */
+
+.portrait-frame {
+  background: radial-gradient(ellipse at center,
+      #30362a 0%,
+      #1b1e18 48%,
+      #151612 75%);
+}
+
+.site-shell[data-theme="light"] .portrait-frame {
+  background: radial-gradient(ellipse at center,
+      #dce9ec 0%,
+      #e8eff2 52%,
+      #f4f7f8 78%);
+}
+
+/* Remove decorative lines and circles from photo */
+
+.portrait-frame::before,
+.portrait-frame::after {
+  content: none !important;
+  display: none !important;
+}
+
+.portrait-orbit {
+  display: none !important;
+}
+
+.portrait-caption {
+  position: absolute;
+  z-index: 3;
+
+  bottom: 20px;
+  left: 20px;
+
+  padding: 10px 14px;
+
+  border-radius: 8px;
+  background: #111210b8;
+
+  color: #ffffff;
+
+  backdrop-filter: blur(8px);
+
+  font: 8px/1.7 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+/* =========================================
+   RESUME BUTTON
+========================================= */
+
+.resume-button {
+  transition: all 0.25s ease;
+}
+
+.site-shell[data-theme="dark"] .resume-button:hover {
+  background: #c6f36a;
+  color: #111210;
+  border-color: #c6f36a;
+}
+
+.site-shell[data-theme="light"] .resume-button:hover {
+  background: #f3d9d9;
+  color: #102f2d;
+  border-color: #167c78;
+}
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.social-circle {
+  border: 1px solid color-mix(in srgb,
+      currentColor 25%,
+      transparent);
+
+  transition: all 0.25s ease;
+}
+
+.social-circle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   PROJECT DETAILS MODAL
+========================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+
+  display: grid;
+  place-items: center;
+
+  padding: 16px;
+
+  background: #000b;
+  backdrop-filter: blur(8px);
+
+  animation: fade-in 0.18s ease both;
+}
+
+.project-modal {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: 85dvh;
+  overflow: auto;
+
+  border: 1px solid var(--line);
+  border-radius: 24px;
+
+  background: var(--panel);
+  padding: clamp(24px, 5vw, 45px);
+
+  animation: modal-in .22s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .topbar {
+    height: 72px;
+  }
+
+  .nav-panel {
+    inset: 72px 0 0;
+    height: calc(100dvh - 72px);
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .topbar {
+    height: 66px;
+  }
+
+  .nav-panel {
+    inset: 66px 0 0;
+    height: calc(100dvh - 66px);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
